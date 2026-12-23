@@ -433,14 +433,14 @@
             <!-- Contrôles Lecture & Manuel -->
             <div class="grid grid-cols-4 gap-2">
               <button id="btn-player-prev" type="button" aria-label="Accord précédent" class="min-h-[54px] rounded-2xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white font-extrabold text-sm flex items-center justify-center">
-                  ← Préc.
-                </button>
-                <button id="btn-player-toggle" type="button" aria-pressed="false" class="col-span-2 min-h-[54px] rounded-2xl bg-amber-600 hover:bg-amber-700 active:scale-[0.98] dark:bg-amber-500 dark:hover:bg-amber-400 text-white dark:text-slate-950 font-black text-base flex items-center justify-center gap-2 shadow-sm transition">
-                  <svg id="player-icon-play" class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
-                  <svg id="player-icon-pause" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
-                  <span id="player-toggle-label">Démarrer</span>
-                </button>
-                <button id="btn-player-next" type="button" aria-label="Accord suivant" class="min-h-[54px] rounded-2xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white font-extrabold text-sm flex items-center justify-center">
+                ← Préc.
+              </button>
+              <button id="btn-player-toggle" type="button" aria-pressed="false" class="col-span-2 min-h-[54px] rounded-2xl bg-amber-600 hover:bg-amber-700 active:scale-[0.98] dark:bg-amber-500 dark:hover:bg-amber-400 text-white dark:text-slate-950 font-black text-base flex items-center justify-center gap-2 shadow-sm transition">
+                <svg id="player-icon-play" class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+                <svg id="player-icon-pause" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+                <span id="player-toggle-label">Démarrer</span>
+              </button>
+              <button id="btn-player-next" type="button" aria-label="Accord suivant" class="min-h-[54px] rounded-2xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white font-extrabold text-sm flex items-center justify-center">
                 Suiv. →
               </button>
             </div>
@@ -1566,10 +1566,8 @@
         const grid = document.getElementById('chord-grid');
         grid.innerHTML = filtered.map(c => {
           const active = c.id === state.selectedChordId;
-          const posHint = c.barre ? `${c.barre.fret}e` : (c.baseFret > 1 ? `${c.baseFret}e` : '');
-          return `<button type="button" data-chord-id="${c.id}" aria-pressed="${active}" class="min-h-[48px] px-1 py-1.5 rounded-xl font-extrabold text-sm flex flex-col items-center justify-center leading-tight border transition ${active ? 'bg-amber-600 text-white border-amber-600 dark:bg-amber-500 dark:text-slate-950 shadow-sm scale-[1.02]' : 'bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700'}">
+          return `<button type="button" data-chord-id="${c.id}" aria-pressed="${active}" class="min-h-[48px] px-1 py-1.5 rounded-xl font-extrabold text-sm flex items-center justify-center leading-tight border transition ${active ? 'bg-amber-600 text-white border-amber-600 dark:bg-amber-500 dark:text-slate-950 shadow-sm scale-[1.02]' : 'bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700'}">
             <span>${chordLabel(c)}</span>
-            ${posHint ? `<span class="text-[9px] font-bold ${active ? 'opacity-90' : 'text-amber-700 dark:text-amber-400'}">${posHint} fr.</span>` : ''}
           </button>`;
         }).join('');
 
