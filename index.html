@@ -27,10 +27,24 @@
             sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
           },
           colors: {
+            /* La teinte principale (amber) est pilotée par des variables CSS pour changer de couleur à chaud */
+            amber: {
+              50:  'rgb(var(--c-50) / <alpha-value>)',
+              100: 'rgb(var(--c-100) / <alpha-value>)',
+              200: 'rgb(var(--c-200) / <alpha-value>)',
+              300: 'rgb(var(--c-300) / <alpha-value>)',
+              400: 'rgb(var(--c-400) / <alpha-value>)',
+              500: 'rgb(var(--c-500) / <alpha-value>)',
+              600: 'rgb(var(--c-600) / <alpha-value>)',
+              700: 'rgb(var(--c-700) / <alpha-value>)',
+              800: 'rgb(var(--c-800) / <alpha-value>)',
+              900: 'rgb(var(--c-900) / <alpha-value>)',
+              950: 'rgb(var(--c-950) / <alpha-value>)',
+            },
             brand: {
-              amber: '#D97706',
-              amberDark: '#B45309',
-              amberLight: '#F59E0B',
+              amber: 'rgb(var(--c-600) / <alpha-value>)',
+              amberDark: 'rgb(var(--c-700) / <alpha-value>)',
+              amberLight: 'rgb(var(--c-500) / <alpha-value>)',
               slate: '#1E293B',
               bgLight: '#F8FAFC',
               bgDark: '#0B1120',
@@ -46,6 +60,18 @@
     :root {
       --safe-top: env(safe-area-inset-top, 0px);
       --safe-bottom: env(safe-area-inset-bottom, 0px);
+      /* Palette principale par défaut : Orange (Ambre) en canaux RGB */
+      --c-50: 255 251 235;
+      --c-100: 254 243 199;
+      --c-200: 253 230 138;
+      --c-300: 252 211 77;
+      --c-400: 251 191 36;
+      --c-500: 245 158 11;
+      --c-600: 217 119 6;
+      --c-700: 180 83 9;
+      --c-800: 146 64 14;
+      --c-900: 120 53 15;
+      --c-950: 69 26 3;
     }
 
     html, body {
@@ -56,11 +82,11 @@
 
     /* Focus très visible pour l'accessibilité clavier et lecteur d'écran */
     *:focus-visible {
-      outline: 3px solid #D97706 !important;
+      outline: 3px solid rgb(var(--c-600)) !important;
       outline-offset: 2px !important;
     }
     .dark *:focus-visible {
-      outline-color: #F59E0B !important;
+      outline-color: rgb(var(--c-500)) !important;
     }
 
     /* Curseur BPM large et facile à attraper au doigt */
@@ -81,23 +107,47 @@
       width: 30px;
       height: 30px;
       border-radius: 9999px;
-      background: #D97706;
+      background: rgb(var(--c-600));
       border: 4px solid #FFFFFF;
       box-shadow: 0 2px 8px rgba(15, 23, 42, 0.35);
       cursor: pointer;
     }
     .dark input[type="range"].tempo-slider::-webkit-slider-thumb {
-      background: #F59E0B;
+      background: rgb(var(--c-500));
       border-color: #0B1120;
     }
     input[type="range"].tempo-slider::-moz-range-thumb {
       width: 30px;
       height: 30px;
       border-radius: 9999px;
-      background: #D97706;
+      background: rgb(var(--c-600));
       border: 4px solid #FFFFFF;
       box-shadow: 0 2px 8px rgba(15, 23, 42, 0.35);
       cursor: pointer;
+    }
+    .dark input[type="range"].tempo-slider::-moz-range-thumb {
+      background: rgb(var(--c-500));
+      border-color: #0B1120;
+    }
+
+    /* Sélecteur de couleur personnalisée arrondi */
+    input[type="color"].accent-picker {
+      -webkit-appearance: none;
+      appearance: none;
+      border: none;
+      padding: 0;
+      background: transparent;
+      cursor: pointer;
+    }
+    input[type="color"].accent-picker::-webkit-color-swatch-wrapper {
+      padding: 0;
+    }
+    input[type="color"].accent-picker::-webkit-color-swatch {
+      border: 2px solid rgba(15, 23, 42, 0.22);
+      border-radius: 0.75rem;
+    }
+    .dark input[type="color"].accent-picker::-webkit-color-swatch {
+      border-color: rgba(248, 250, 252, 0.28);
     }
 
     /* Masquer les barres de défilement horizontales discrètement */
@@ -115,11 +165,11 @@
       50% { stroke-opacity: 0.4; }
     }
     .string-active {
-      stroke: #D97706 !important;
+      stroke: rgb(var(--c-600)) !important;
       animation: stringPluck 0.22s ease-in-out 2;
     }
     .dark .string-active {
-      stroke: #F59E0B !important;
+      stroke: rgb(var(--c-500)) !important;
     }
 
     /* Mode Plein écran immersif robuste (CSS + Fullscreen API) */
@@ -153,7 +203,7 @@
     /* Surbrillance d'une note jouée dans les schémas de gammes et triades */
     .schema-dot-active {
       transform: scale(1.26);
-      filter: drop-shadow(0 0 6px rgba(245, 158, 11, 0.95));
+      filter: drop-shadow(0 0 6px rgb(var(--c-500) / 0.95));
     }
 
     /* Barre de défilement propre pour le manche horizontal */
@@ -230,19 +280,23 @@
           </svg>
         </button>
 
-        <!-- Bouton Installer (aide PWA Android) -->
+        <!-- Bouton Personnalisation visuelle (couleur principale) -->
         <button
-          id="btn-install"
+          id="btn-appearance"
           type="button"
-          aria-label="Comment installer l'application"
-          title="Installer sur Android"
-          class="min-h-[44px] min-w-[44px] rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-100 flex items-center justify-center hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors"
+          aria-label="Personnaliser la couleur principale"
+          title="Couleur principale"
+          class="min-h-[44px] min-w-[44px] rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-100 flex items-center justify-center relative hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors"
         >
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-            <polyline points="7 10 12 15 17 10"/>
-            <line x1="12" y1="15" x2="12" y2="3"/>
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="13.5" cy="6.5" r=".7" fill="currentColor" stroke="none"/>
+            <circle cx="17.5" cy="10.5" r=".7" fill="currentColor" stroke="none"/>
+            <circle cx="8.5" cy="7.5" r=".7" fill="currentColor" stroke="none"/>
+            <circle cx="6.5" cy="12.5" r=".7" fill="currentColor" stroke="none"/>
+            <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/>
           </svg>
+          <!-- Pastille affichant en direct la couleur principale choisie -->
+          <span class="w-2.5 h-2.5 rounded-full bg-amber-600 dark:bg-amber-400 border border-white dark:border-slate-900 absolute bottom-1.5 right-1.5" aria-hidden="true"></span>
         </button>
 
         <!-- Bouton Thème Clair/Sombre -->
@@ -720,24 +774,50 @@
       </div>
     </div>
 
-    <!-- ==================== FENÊTRE D'AIDE INSTALLATION PWA ==================== -->
-    <div id="install-modal" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="install-modal-title">
+    <!-- ==================== FENÊTRE PERSONNALISATION VISUELLE ==================== -->
+    <div id="appearance-modal" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="appearance-modal-title">
       <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-sm w-full p-5 shadow-2xl border border-slate-200 dark:border-slate-800 space-y-4">
         <div class="flex items-start justify-between gap-2">
-          <h3 id="install-modal-title" class="text-lg font-extrabold text-slate-900 dark:text-white">Installer sur Android</h3>
-          <button id="btn-close-install" type="button" aria-label="Fermer la fenêtre" class="min-h-[40px] min-w-[40px] rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-100 flex items-center justify-center font-bold">✕</button>
+          <div>
+            <h3 id="appearance-modal-title" class="text-lg font-extrabold text-slate-900 dark:text-white">Couleur principale</h3>
+            <p class="text-xs font-medium text-slate-600 dark:text-slate-400 mt-0.5">Personnalise l'apparence de GuitareClaire.</p>
+          </div>
+          <button id="btn-close-appearance" type="button" aria-label="Fermer la personnalisation" class="min-h-[40px] min-w-[40px] rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-100 flex items-center justify-center font-bold">✕</button>
         </div>
 
-        <ol class="space-y-3 text-sm text-slate-800 dark:text-slate-200 font-medium list-decimal list-inside">
-          <li>Enregistre ce fichier sous le nom <strong>index.html</strong> et dépose son dossier sur <strong>Netlify Drop</strong> (app.netlify.com/drop) pour obtenir un lien sécurisé <strong>HTTPS</strong>.</li>
-          <li>Ouvre ce lien dans <strong>Google Chrome</strong> sur ton téléphone Android.</li>
-          <li>Touche le menu <strong>⋮</strong> (les trois points en haut à droite).</li>
-          <li>Choisis <strong>« Ajouter à l'écran d'accueil »</strong> ou <strong>« Installer l'application »</strong> puis confirme !</li>
-        </ol>
+        <!-- Aperçu rapide en direct -->
+        <div class="rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/70 p-3 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <div class="text-xs font-extrabold text-amber-800 dark:text-amber-300 truncate">Aperçu en direct</div>
+            <div id="appearance-current-name" class="text-[11px] font-semibold text-slate-600 dark:text-slate-300 truncate">Orange (par défaut)</div>
+          </div>
+          <span class="px-3 py-1.5 rounded-xl bg-amber-600 dark:bg-amber-500 text-white dark:text-slate-950 text-xs font-black shrink-0 shadow-sm">
+            Bouton
+          </span>
+        </div>
 
-        <button id="btn-ok-install" type="button" class="w-full min-h-[48px] rounded-2xl bg-slate-900 dark:bg-amber-500 text-white dark:text-slate-950 font-extrabold text-sm">
-          Compris !
-        </button>
+        <!-- Grille des 8 couleurs prédéfinies -->
+        <div id="accent-swatches" class="grid grid-cols-4 gap-2" role="group" aria-label="Choisir une couleur principale"></div>
+
+        <!-- Sélecteur de couleur personnalisée -->
+        <div class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700">
+          <label for="accent-custom-input" class="text-xs font-extrabold text-slate-800 dark:text-slate-100 cursor-pointer">
+            Couleur libre
+          </label>
+          <div class="flex items-center gap-2">
+            <span id="accent-custom-hex" class="text-[11px] font-mono font-bold text-slate-500 dark:text-slate-400 uppercase">#D97706</span>
+            <input id="accent-custom-input" type="color" value="#D97706" aria-label="Choisir une couleur personnalisée" class="accent-picker w-10 h-10 rounded-xl shrink-0" />
+          </div>
+        </div>
+
+        <div class="flex gap-2">
+          <button id="btn-reset-accent" type="button" class="min-h-[48px] px-3.5 rounded-2xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-100 font-bold text-xs shrink-0 hover:bg-slate-100 dark:hover:bg-slate-700 transition">
+            Par défaut
+          </button>
+          <button id="btn-ok-appearance" type="button" class="flex-1 min-h-[48px] rounded-2xl bg-slate-900 dark:bg-amber-500 text-white dark:text-slate-950 font-extrabold text-sm">
+            Valider
+          </button>
+        </div>
       </div>
     </div>
 
@@ -803,11 +883,170 @@
       'use strict';
 
       /* ---------------------------------------------------------
-         1. PRÉPARATION PWA (Manifest dynamique en data URL JSON)
+         1. THÈME DE COULEUR & PRÉPARATION PWA (Manifest dynamique)
          --------------------------------------------------------- */
-      function setupDynamicManifest() {
+      const ACCENT_PRESETS = [
+        {
+          id: 'amber', label: 'Orange', default: true,
+          hex400: '#FBBF24', hex500: '#F59E0B', hex600: '#D97706',
+          scale: { 50: '255 251 235', 100: '254 243 199', 200: '253 230 138', 300: '252 211 77', 400: '251 191 36', 500: '245 158 11', 600: '217 119 6', 700: '180 83 9', 800: '146 64 14', 900: '120 53 15', 950: '69 26 3' }
+        },
+        {
+          id: 'red', label: 'Rouge',
+          hex400: '#F87171', hex500: '#EF4444', hex600: '#DC2626',
+          scale: { 50: '254 242 242', 100: '254 226 226', 200: '254 202 202', 300: '252 165 165', 400: '248 113 113', 500: '239 68 68', 600: '220 38 38', 700: '185 28 28', 800: '153 27 27', 900: '127 29 29', 950: '69 10 10' }
+        },
+        {
+          id: 'rose', label: 'Rose',
+          hex400: '#FB7185', hex500: '#F43F5E', hex600: '#E11D48',
+          scale: { 50: '255 241 242', 100: '255 228 230', 200: '254 205 211', 300: '253 164 175', 400: '251 113 133', 500: '244 63 94', 600: '225 29 72', 700: '190 18 60', 800: '159 18 57', 900: '136 19 55', 950: '76 5 25' }
+        },
+        {
+          id: 'violet', label: 'Violet',
+          hex400: '#A78BFA', hex500: '#8B5CF6', hex600: '#7C3AED',
+          scale: { 50: '245 243 255', 100: '237 233 254', 200: '221 214 254', 300: '196 181 253', 400: '167 139 250', 500: '139 92 246', 600: '124 58 237', 700: '109 40 217', 800: '91 33 182', 900: '76 29 149', 950: '46 16 101' }
+        },
+        {
+          id: 'indigo', label: 'Indigo',
+          hex400: '#818CF8', hex500: '#6366F1', hex600: '#4F46E5',
+          scale: { 50: '238 242 255', 100: '224 231 255', 200: '199 210 254', 300: '165 180 252', 400: '129 140 248', 500: '99 102 241', 600: '79 70 229', 700: '67 56 202', 800: '55 48 163', 900: '49 46 129', 950: '30 27 75' }
+        },
+        {
+          id: 'blue', label: 'Bleu',
+          hex400: '#60A5FA', hex500: '#3B82F6', hex600: '#2563EB',
+          scale: { 50: '239 246 255', 100: '219 234 254', 200: '191 219 254', 300: '147 197 253', 400: '96 165 250', 500: '59 130 246', 600: '37 99 235', 700: '29 78 216', 800: '30 64 175', 900: '30 58 138', 950: '23 37 84' }
+        },
+        {
+          id: 'teal', label: 'Turquoise',
+          hex400: '#2DD4BF', hex500: '#14B8A6', hex600: '#0D9488',
+          scale: { 50: '240 253 250', 100: '204 251 241', 200: '153 246 228', 300: '94 234 212', 400: '45 212 191', 500: '20 184 166', 600: '13 148 136', 700: '15 118 110', 800: '17 94 89', 900: '19 78 74', 950: '4 47 46' }
+        },
+        {
+          id: 'emerald', label: 'Émeraude',
+          hex400: '#34D399', hex500: '#10B981', hex600: '#059669',
+          scale: { 50: '236 253 245', 100: '209 250 229', 200: '167 243 208', 300: '110 231 183', 400: '52 211 153', 500: '16 185 129', 600: '5 150 105', 700: '4 120 87', 800: '6 95 70', 900: '6 78 59', 950: '2 44 34' }
+        }
+      ];
+
+      function hexToRgb(hex) {
+        const clean = String(hex || '').replace('#', '');
+        const full = clean.length === 3 ? clean.split('').map(c => c + c).join('') : clean;
+        if (!/^[0-9a-fA-F]{6}$/.test(full)) return { r: 217, g: 119, b: 6 };
+        const n = parseInt(full, 16);
+        return { r: (n >> 16) & 255, g: (n >> 8) & 255, b: n & 255 };
+      }
+
+      function rgbToHex(r, g, b) {
+        const toHex = (v) => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0');
+        return `#${toHex(r)}${toHex(g)}${toHex(b)}`;
+      }
+
+      function rgbToHsl(r, g, b) {
+        r /= 255; g /= 255; b /= 255;
+        const max = Math.max(r, g, b), min = Math.min(r, g, b);
+        let h = 0, s = 0;
+        const l = (max + min) / 2;
+        if (max !== min) {
+          const d = max - min;
+          s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+          switch (max) {
+            case r: h = (g - b) / d + (g < b ? 6 : 0); break;
+            case g: h = (b - r) / d + 2; break;
+            case b: h = (r - g) / d + 4; break;
+          }
+          h /= 6;
+        }
+        return { h: h * 360, s, l };
+      }
+
+      function hslToRgb(h, s, l) {
+        const hn = (((h % 360) + 360) % 360) / 360;
+        const hue2rgb = (p, q, t) => {
+          if (t < 0) t += 1;
+          if (t > 1) t -= 1;
+          if (t < 1 / 6) return p + (q - p) * 6 * t;
+          if (t < 1 / 2) return q;
+          if (t < 2 / 3) return p + (q - p) * (2 / 3 - t) * 6;
+          return p;
+        };
+        if (s === 0) {
+          const v = Math.round(l * 255);
+          return { r: v, g: v, b: v };
+        }
+        const q = l < 0.5 ? l * (1 + s) : l + s - l * s;
+        const p = 2 * l - q;
+        return {
+          r: Math.round(hue2rgb(p, q, hn + 1 / 3) * 255),
+          g: Math.round(hue2rgb(p, q, hn) * 255),
+          b: Math.round(hue2rgb(p, q, hn - 1 / 3) * 255)
+        };
+      }
+
+      // Génère une gamme complète 50–950 contrastée à partir de n'importe quelle couleur choisie
+      function buildCustomAccentPalette(hex) {
+        const { r, g, b } = hexToRgb(hex);
+        const { h, s } = rgbToHsl(r, g, b);
+        const baseS = Math.max(0.08, Math.min(0.95, s));
+        const targets = {
+          50:  { l: 0.97, sm: 0.90 },
+          100: { l: 0.93, sm: 0.92 },
+          200: { l: 0.86, sm: 0.94 },
+          300: { l: 0.76, sm: 0.96 },
+          400: { l: 0.65, sm: 0.98 },
+          500: { l: 0.55, sm: 1.00 },
+          600: { l: 0.44, sm: 1.00 },
+          700: { l: 0.36, sm: 0.96 },
+          800: { l: 0.29, sm: 0.90 },
+          900: { l: 0.23, sm: 0.84 },
+          950: { l: 0.14, sm: 0.80 }
+        };
+        const scale = {};
+        Object.entries(targets).forEach(([shade, cfg]) => {
+          const rgb = hslToRgb(h, Math.min(0.96, baseS * cfg.sm), cfg.l);
+          scale[shade] = `${rgb.r} ${rgb.g} ${rgb.b}`;
+        });
+        const rgb400 = hslToRgb(h, Math.min(0.96, baseS * 0.98), 0.65);
+        const rgb500 = hslToRgb(h, baseS, 0.55);
+        const rgb600 = hslToRgb(h, baseS, 0.44);
+        return {
+          id: 'custom',
+          label: 'Personnalisée',
+          scale,
+          hex400: rgbToHex(rgb400.r, rgb400.g, rgb400.b),
+          hex500: rgbToHex(rgb500.r, rgb500.g, rgb500.b),
+          hex600: rgbToHex(rgb600.r, rgb600.g, rgb600.b),
+          sourceHex: rgbToHex(r, g, b)
+        };
+      }
+
+      function readStoredAccent() {
         try {
-          const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#D97706"/><g fill="none" stroke="#FFFFFF" stroke-width="32" stroke-linecap="round" stroke-linejoin="round"><path d="M254 258 405 107l-42-42-151 151"/><path d="M340 85l86 86"/><circle cx="182" cy="330" r="106"/><circle cx="182" cy="330" r="32" fill="#FFFFFF" stroke="none"/></g></svg>`;
+          const id = localStorage.getItem('gc_accent') || 'amber';
+          const customHex = localStorage.getItem('gc_accent_custom') || '#D97706';
+          return { id, customHex };
+        } catch (err) {
+          return { id: 'amber', customHex: '#D97706' };
+        }
+      }
+
+      function resolveAccentPalette(accentId, customHex) {
+        if (accentId === 'custom') return buildCustomAccentPalette(customHex);
+        return ACCENT_PRESETS.find(p => p.id === accentId) || ACCENT_PRESETS[0];
+      }
+
+      function applyAccentCssVars(palette) {
+        const root = document.documentElement;
+        Object.entries(palette.scale).forEach(([shade, rgbStr]) => {
+          root.style.setProperty(`--c-${shade}`, rgbStr);
+        });
+      }
+
+      const initialAccent = readStoredAccent();
+      applyAccentCssVars(resolveAccentPalette(initialAccent.id, initialAccent.customHex));
+
+      function setupDynamicManifest(accentHex = '#D97706') {
+        try {
+          const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="${accentHex}"/><g fill="none" stroke="#FFFFFF" stroke-width="32" stroke-linecap="round" stroke-linejoin="round"><path d="M254 258 405 107l-42-42-151 151"/><path d="M340 85l86 86"/><circle cx="182" cy="330" r="106"/><circle cx="182" cy="330" r="32" fill="#FFFFFF" stroke="none"/></g></svg>`;
           const iconUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(iconSvg);
           const manifest = {
             name: 'GuitareClaire — Apprendre la guitare',
@@ -817,183 +1056,182 @@
             display: 'standalone',
             orientation: 'portrait',
             background_color: '#F8FAFC',
-            theme_color: '#D97706',
+            theme_color: accentHex,
             lang: 'fr',
             icons: [
               { src: iconUrl, sizes: '192x192', type: 'image/svg+xml', purpose: 'any maskable' },
               { src: iconUrl, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }
             ]
           };
-          const link = document.createElement('link');
-          link.rel = 'manifest';
+          let link = document.getElementById('dynamic-manifest');
+          if (!link) {
+            link = document.createElement('link');
+            link.id = 'dynamic-manifest';
+            link.rel = 'manifest';
+            document.head.appendChild(link);
+          }
           link.href = 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(manifest));
-          document.head.appendChild(link);
         } catch (err) {
           console.warn('Manifest dynamique non initialisé:', err);
         }
       }
-      setupDynamicManifest();
+      setupDynamicManifest(resolveAccentPalette(initialAccent.id, initialAccent.customHex).hex600);
 
       /* ---------------------------------------------------------
-         2. DONNÉES MUSICALES (MIDI -> Fréquences exactes)
+         2. DONNÉES : CORDES, ACCORDS, MORCEAUX, TABLATURES & RYTHMES
          --------------------------------------------------------- */
-      const midiToFreq = (midi) => 440 * Math.pow(2, (midi - 69) / 12);
-
-      // Accordage standard : E2(40), A2(45), D3(50), G3(55), B3(59), E4(64)
+      // Accordage standard Mi - La - Ré - Sol - Si - mi (indices 0 = Mi grave à 5 = mi aigu)
       const OPEN_STRINGS = [
-        { idx: 0, midi: 40, fr: 'Mi grave', shortFr: 'Mi', intl: 'E2', shortIntl: 'E', freq: midiToFreq(40) },
-        { idx: 1, midi: 45, fr: 'La',       shortFr: 'La', intl: 'A2', shortIntl: 'A', freq: midiToFreq(45) },
-        { idx: 2, midi: 50, fr: 'Ré',       shortFr: 'Ré', intl: 'D3', shortIntl: 'D', freq: midiToFreq(50) },
-        { idx: 3, midi: 55, fr: 'Sol',      shortFr: 'Sol', intl: 'G3', shortIntl: 'G', freq: midiToFreq(55) },
-        { idx: 4, midi: 59, fr: 'Si',       shortFr: 'Si', intl: 'B3', shortIntl: 'B', freq: midiToFreq(59) },
-        { idx: 5, midi: 64, fr: 'Mi aigu',  shortFr: 'Mi', intl: 'E4', shortIntl: 'E', freq: midiToFreq(64) }
+        { midi: 40, fr: 'Mi grave', intl: 'E (grave)', shortFr: 'Mi', shortIntl: 'E' },
+        { midi: 45, fr: 'La',       intl: 'A',         shortFr: 'La', shortIntl: 'A' },
+        { midi: 50, fr: 'Ré',       intl: 'D',         shortFr: 'Ré', shortIntl: 'D' },
+        { midi: 55, fr: 'Sol',      intl: 'G',         shortFr: 'Sol', shortIntl: 'G' },
+        { midi: 59, fr: 'Si',       intl: 'B',         shortFr: 'Si', shortIntl: 'B' },
+        { midi: 64, fr: 'Mi aigu',  intl: 'e (aigu)',  shortFr: 'mi', shortIntl: 'e' }
       ];
 
-      // 27 accords : Majeurs (11), Mineurs (10), 7e (6)
+      // Noms chromatiques des 12 notes (0 = Do/C à 11 = Si/B)
+      const NOTE_NAMES_FR   = ['Do', 'Do#', 'Ré', 'Ré#', 'Mi', 'Fa', 'Fa#', 'Sol', 'Sol#', 'La', 'La#', 'Si'];
+      const NOTE_NAMES_INTL = ['C',  'C#',  'D',  'D#',  'E',  'F',  'F#',  'G',   'G#',   'A',  'A#',  'B'];
+
+      // Libellés des doigts de la main gauche
+      const FINGER_NAMES = ['', 'Index (1)', 'Majeur (2)', 'Annulaire (3)', 'Auriculaire (4)'];
+
+      // Catalogue complet des 27 accords (11 majeurs, 10 mineurs, 6 septièmes)
       const CHORDS = [
-        // --- MAJEURS ---
-        { id: 'C',  fr: 'Do',   intl: 'C',  fullFr: 'Do majeur',      cats: ['debutant', 'majeur'], level: 'Facile', baseFret: 1, frets: [-1, 3, 2, 0, 1, 0], fingers: [0, 3, 2, 0, 1, 0] },
-        { id: 'D',  fr: 'Ré',   intl: 'D',  fullFr: 'Ré majeur',      cats: ['debutant', 'majeur'], level: 'Facile', baseFret: 1, frets: [-1, -1, 0, 2, 3, 2], fingers: [0, 0, 0, 1, 3, 2] },
-        { id: 'E',  fr: 'Mi',   intl: 'E',  fullFr: 'Mi majeur',      cats: ['debutant', 'majeur'], level: 'Facile', baseFret: 1, frets: [0, 2, 2, 1, 0, 0], fingers: [0, 2, 3, 1, 0, 0] },
-        { id: 'F',  fr: 'Fa',   intl: 'F',  fullFr: 'Fa majeur',      cats: ['majeur', 'barre'],    level: 'Barré',  baseFret: 1, frets: [1, 3, 3, 2, 1, 1], fingers: [1, 3, 4, 2, 1, 1], barre: { fret: 1, from: 0, to: 5 } },
-        { id: 'G',  fr: 'Sol',  intl: 'G',  fullFr: 'Sol majeur',     cats: ['debutant', 'majeur'], level: 'Facile', baseFret: 1, frets: [3, 2, 0, 0, 0, 3], fingers: [2, 1, 0, 0, 0, 3] },
-        { id: 'A',  fr: 'La',   intl: 'A',  fullFr: 'La majeur',      cats: ['debutant', 'majeur'], level: 'Facile', baseFret: 1, frets: [-1, 0, 2, 2, 2, 0], fingers: [0, 0, 1, 2, 3, 0] },
-        { id: 'B',  fr: 'Si',   intl: 'B',  fullFr: 'Si majeur',      cats: ['majeur', 'barre'],    level: 'Barré',  baseFret: 2, frets: [-1, 2, 4, 4, 4, 2], fingers: [0, 1, 2, 3, 4, 1], barre: { fret: 2, from: 1, to: 5 } },
-        { id: 'F#', fr: 'Fa#',  intl: 'F#', fullFr: 'Fa dièse majeur',cats: ['majeur', 'barre'],    level: 'Barré',  baseFret: 2, frets: [2, 4, 4, 3, 2, 2], fingers: [1, 3, 4, 2, 1, 1], barre: { fret: 2, from: 0, to: 5 } },
-        { id: 'G#', fr: 'Sol#', intl: 'G#', fullFr: 'Sol dièse majeur',cats:['majeur', 'barre'],    level: 'Barré',  baseFret: 4, frets: [4, 6, 6, 5, 4, 4], fingers: [1, 3, 4, 2, 1, 1], barre: { fret: 4, from: 0, to: 5 } },
-        { id: 'Bb', fr: 'Sib',  intl: 'Bb', fullFr: 'Si bémol majeur',cats: ['majeur', 'barre'],    level: 'Barré',  baseFret: 1, frets: [-1, 1, 3, 3, 3, 1], fingers: [0, 1, 2, 3, 4, 1], barre: { fret: 1, from: 1, to: 5 } },
-        { id: 'C#', fr: 'Do#',  intl: 'C#', fullFr: 'Do dièse majeur',cats: ['majeur', 'barre'],    level: 'Barré',  baseFret: 4, frets: [-1, 4, 6, 6, 6, 4], fingers: [0, 1, 2, 3, 4, 1], barre: { fret: 4, from: 1, to: 5 } },
-
-        // --- MINEURS ---
-        { id: 'Am',  fr: 'Lam',  intl: 'Am',  fullFr: 'La mineur',       cats: ['debutant', 'mineur'], level: 'Très facile', baseFret: 1, frets: [-1, 0, 2, 2, 1, 0], fingers: [0, 0, 2, 3, 1, 0] },
-        { id: 'Bm',  fr: 'Sim',  intl: 'Bm',  fullFr: 'Si mineur',       cats: ['mineur', 'barre'],    level: 'Barré',       baseFret: 2, frets: [-1, 2, 4, 4, 3, 2], fingers: [0, 1, 3, 4, 2, 1], barre: { fret: 2, from: 1, to: 5 } },
-        { id: 'Cm',  fr: 'Dom',  intl: 'Cm',  fullFr: 'Do mineur',       cats: ['mineur', 'barre'],    level: 'Barré',       baseFret: 3, frets: [-1, 3, 5, 5, 4, 3], fingers: [0, 1, 3, 4, 2, 1], barre: { fret: 3, from: 1, to: 5 } },
-        { id: 'Dm',  fr: 'Rém',  intl: 'Dm',  fullFr: 'Ré mineur',       cats: ['debutant', 'mineur'], level: 'Facile',      baseFret: 1, frets: [-1, -1, 0, 2, 3, 1], fingers: [0, 0, 0, 2, 3, 1] },
-        { id: 'Em',  fr: 'Mim',  intl: 'Em',  fullFr: 'Mi mineur',       cats: ['debutant', 'mineur'], level: 'Très facile', baseFret: 1, frets: [0, 2, 2, 0, 0, 0], fingers: [0, 2, 3, 0, 0, 0] },
-        { id: 'Fm',  fr: 'Fam',  intl: 'Fm',  fullFr: 'Fa mineur',       cats: ['mineur', 'barre'],    level: 'Barré',       baseFret: 1, frets: [1, 3, 3, 1, 1, 1], fingers: [1, 3, 4, 1, 1, 1], barre: { fret: 1, from: 0, to: 5 } },
-        { id: 'Gm',  fr: 'Solm', intl: 'Gm',  fullFr: 'Sol mineur',      cats: ['mineur', 'barre'],    level: 'Barré',       baseFret: 3, frets: [3, 5, 5, 3, 3, 3], fingers: [1, 3, 4, 1, 1, 1], barre: { fret: 3, from: 0, to: 5 } },
-        { id: 'C#m', fr: 'Do#m', intl: 'C#m', fullFr: 'Do dièse mineur', cats: ['mineur', 'barre'],    level: 'Barré',       baseFret: 4, frets: [-1, 4, 6, 6, 5, 4], fingers: [0, 1, 3, 4, 2, 1], barre: { fret: 4, from: 1, to: 5 } },
-        { id: 'F#m', fr: 'Fa#m', intl: 'F#m', fullFr: 'Fa dièse mineur', cats: ['mineur', 'barre'],    level: 'Barré',       baseFret: 2, frets: [2, 4, 4, 2, 2, 2], fingers: [1, 3, 4, 1, 1, 1], barre: { fret: 2, from: 0, to: 5 } },
-        { id: 'Bbm', fr: 'Sibm', intl: 'Bbm', fullFr: 'Si bémol mineur', cats: ['mineur', 'barre'],    level: 'Barré',       baseFret: 1, frets: [-1, 1, 3, 3, 2, 1], fingers: [0, 1, 3, 4, 2, 1], barre: { fret: 1, from: 1, to: 5 } },
-
-        // --- SEPTIÈMES (7e) ---
-        { id: 'A7', fr: 'La7',  intl: 'A7', fullFr: 'La septième',  cats: ['septieme'], level: 'Facile', baseFret: 1, frets: [-1, 0, 2, 0, 2, 0], fingers: [0, 0, 1, 0, 2, 0] },
-        { id: 'B7', fr: 'Si7',  intl: 'B7', fullFr: 'Si septième',  cats: ['septieme'], level: 'Moyen',  baseFret: 1, frets: [-1, 2, 1, 2, 0, 2], fingers: [0, 2, 1, 3, 0, 4] },
-        { id: 'C7', fr: 'Do7',  intl: 'C7', fullFr: 'Do septième',  cats: ['septieme'], level: 'Moyen',  baseFret: 1, frets: [-1, 3, 2, 3, 1, 0], fingers: [0, 3, 2, 4, 1, 0] },
-        { id: 'D7', fr: 'Ré7',  intl: 'D7', fullFr: 'Ré septième',  cats: ['septieme'], level: 'Facile', baseFret: 1, frets: [-1, -1, 0, 2, 1, 2], fingers: [0, 0, 0, 2, 1, 3] },
-        { id: 'E7', fr: 'Mi7',  intl: 'E7', fullFr: 'Mi septième',  cats: ['septieme'], level: 'Facile', baseFret: 1, frets: [0, 2, 0, 1, 0, 0], fingers: [0, 2, 0, 1, 0, 0] },
-        { id: 'G7', fr: 'Sol7', intl: 'G7', fullFr: 'Sol septième', cats: ['septieme'], level: 'Facile', baseFret: 1, frets: [3, 2, 0, 0, 0, 1], fingers: [3, 2, 0, 0, 0, 1] }
+        // Majeurs
+        { id: 'C',  fr: 'Do',   intl: 'C',  fullFr: 'Do majeur',      cats: ['debutant', 'majeur'], level: 'Facile',        baseFret: 1, frets: [-1, 3, 2, 0, 1, 0], fingers: [0, 3, 2, 0, 1, 0] },
+        { id: 'D',  fr: 'Ré',   intl: 'D',  fullFr: 'Ré majeur',      cats: ['debutant', 'majeur'], level: 'Facile',        baseFret: 1, frets: [-1, -1, 0, 2, 3, 2], fingers: [0, 0, 0, 1, 3, 2] },
+        { id: 'E',  fr: 'Mi',   intl: 'E',  fullFr: 'Mi majeur',      cats: ['debutant', 'majeur'], level: 'Facile',        baseFret: 1, frets: [0, 2, 2, 1, 0, 0], fingers: [0, 2, 3, 1, 0, 0] },
+        { id: 'F',  fr: 'Fa',   intl: 'F',  fullFr: 'Fa majeur',      cats: ['majeur', 'barre'],    level: 'Difficile',     baseFret: 1, frets: [1, 3, 3, 2, 1, 1], fingers: [1, 3, 4, 2, 1, 1], barre: { fret: 1, from: 0, to: 5 } },
+        { id: 'G',  fr: 'Sol',  intl: 'G',  fullFr: 'Sol majeur',     cats: ['debutant', 'majeur'], level: 'Facile',        baseFret: 1, frets: [3, 2, 0, 0, 0, 3], fingers: [2, 1, 0, 0, 0, 3] },
+        { id: 'A',  fr: 'La',   intl: 'A',  fullFr: 'La majeur',      cats: ['debutant', 'majeur'], level: 'Facile',        baseFret: 1, frets: [-1, 0, 2, 2, 2, 0], fingers: [0, 0, 1, 2, 3, 0] },
+        { id: 'B',  fr: 'Si',   intl: 'B',  fullFr: 'Si majeur',      cats: ['majeur', 'barre'],    level: 'Difficile',     baseFret: 2, frets: [-1, 2, 4, 4, 4, 2], fingers: [0, 1, 2, 3, 4, 1], barre: { fret: 2, from: 1, to: 5 } },
+        { id: 'F#', fr: 'Fa#',  intl: 'F#', fullFr: 'Fa# majeur',     cats: ['majeur', 'barre'],    level: 'Difficile',     baseFret: 2, frets: [2, 4, 4, 3, 2, 2], fingers: [1, 3, 4, 2, 1, 1], barre: { fret: 2, from: 0, to: 5 } },
+        { id: 'G#', fr: 'Sol#', intl: 'G#', fullFr: 'Sol# majeur',    cats: ['majeur', 'barre'],    level: 'Difficile',     baseFret: 4, frets: [4, 6, 6, 5, 4, 4], fingers: [1, 3, 4, 2, 1, 1], barre: { fret: 4, from: 0, to: 5 } },
+        { id: 'Bb', fr: 'Sib',  intl: 'Bb', fullFr: 'Sib majeur',     cats: ['majeur', 'barre'],    level: 'Difficile',     baseFret: 1, frets: [-1, 1, 3, 3, 3, 1], fingers: [0, 1, 2, 3, 4, 1], barre: { fret: 1, from: 1, to: 5 } },
+        { id: 'C#', fr: 'Do#',  intl: 'C#', fullFr: 'Do# majeur',     cats: ['majeur', 'barre'],    level: 'Difficile',     baseFret: 4, frets: [-1, 4, 6, 6, 6, 4], fingers: [0, 1, 2, 3, 4, 1], barre: { fret: 4, from: 1, to: 5 } },
+        // Mineurs
+        { id: 'Am',  fr: 'Lam',   intl: 'Am',  fullFr: 'La mineur',   cats: ['debutant', 'mineur'], level: 'Facile',        baseFret: 1, frets: [-1, 0, 2, 2, 1, 0], fingers: [0, 0, 2, 3, 1, 0] },
+        { id: 'Bm',  fr: 'Sim',   intl: 'Bm',  fullFr: 'Si mineur',   cats: ['mineur', 'barre'],    level: 'Intermédiaire', baseFret: 2, frets: [-1, 2, 4, 4, 3, 2], fingers: [0, 1, 3, 4, 2, 1], barre: { fret: 2, from: 1, to: 5 } },
+        { id: 'Cm',  fr: 'Dom',   intl: 'Cm',  fullFr: 'Do mineur',   cats: ['mineur', 'barre'],    level: 'Difficile',     baseFret: 3, frets: [-1, 3, 5, 5, 4, 3], fingers: [0, 1, 3, 4, 2, 1], barre: { fret: 3, from: 1, to: 5 } },
+        { id: 'Dm',  fr: 'Rém',   intl: 'Dm',  fullFr: 'Ré mineur',   cats: ['debutant', 'mineur'], level: 'Facile',        baseFret: 1, frets: [-1, -1, 0, 2, 3, 1], fingers: [0, 0, 0, 2, 3, 1] },
+        { id: 'Em',  fr: 'Mim',   intl: 'Em',  fullFr: 'Mi mineur',   cats: ['debutant', 'mineur'], level: 'Facile',        baseFret: 1, frets: [0, 2, 2, 0, 0, 0], fingers: [0, 2, 3, 0, 0, 0] },
+        { id: 'Fm',  fr: 'Fam',   intl: 'Fm',  fullFr: 'Fa mineur',   cats: ['mineur', 'barre'],    level: 'Difficile',     baseFret: 1, frets: [1, 3, 3, 1, 1, 1], fingers: [1, 3, 4, 1, 1, 1], barre: { fret: 1, from: 0, to: 5 } },
+        { id: 'Gm',  fr: 'Solm',  intl: 'Gm',  fullFr: 'Sol mineur',  cats: ['mineur', 'barre'],    level: 'Difficile',     baseFret: 3, frets: [3, 5, 5, 3, 3, 3], fingers: [1, 3, 4, 1, 1, 1], barre: { fret: 3, from: 0, to: 5 } },
+        { id: 'C#m', fr: 'Do#m',  intl: 'C#m', fullFr: 'Do# mineur',  cats: ['mineur', 'barre'],    level: 'Difficile',     baseFret: 4, frets: [-1, 4, 6, 6, 5, 4], fingers: [0, 1, 3, 4, 2, 1], barre: { fret: 4, from: 1, to: 5 } },
+        { id: 'F#m', fr: 'Fa#m',  intl: 'F#m', fullFr: 'Fa# mineur',  cats: ['mineur', 'barre'],    level: 'Intermédiaire', baseFret: 2, frets: [2, 4, 4, 2, 2, 2], fingers: [1, 3, 4, 1, 1, 1], barre: { fret: 2, from: 0, to: 5 } },
+        { id: 'Bbm', fr: 'Sibm',  intl: 'Bbm', fullFr: 'Sib mineur',  cats: ['mineur', 'barre'],    level: 'Difficile',     baseFret: 1, frets: [-1, 1, 3, 3, 2, 1], fingers: [0, 1, 3, 4, 2, 1], barre: { fret: 1, from: 1, to: 5 } },
+        // Septièmes (7e)
+        { id: 'A7', fr: 'La7',  intl: 'A7', fullFr: 'La septième',  cats: ['septieme'], level: 'Facile',        baseFret: 1, frets: [-1, 0, 2, 0, 2, 0], fingers: [0, 0, 1, 0, 2, 0] },
+        { id: 'B7', fr: 'Si7',  intl: 'B7', fullFr: 'Si septième',  cats: ['septieme'], level: 'Intermédiaire', baseFret: 1, frets: [-1, 2, 1, 2, 0, 2], fingers: [0, 2, 1, 3, 0, 4] },
+        { id: 'C7', fr: 'Do7',  intl: 'C7', fullFr: 'Do septième',  cats: ['septieme'], level: 'Intermédiaire', baseFret: 1, frets: [-1, 3, 2, 3, 1, 0], fingers: [0, 3, 2, 4, 1, 0] },
+        { id: 'D7', fr: 'Ré7',  intl: 'D7', fullFr: 'Ré septième',  cats: ['septieme'], level: 'Facile',        baseFret: 1, frets: [-1, -1, 0, 2, 1, 2], fingers: [0, 0, 0, 2, 1, 3] },
+        { id: 'E7', fr: 'Mi7',  intl: 'E7', fullFr: 'Mi septième',  cats: ['septieme'], level: 'Facile',        baseFret: 1, frets: [0, 2, 0, 1, 0, 0], fingers: [0, 2, 0, 1, 0, 0] },
+        { id: 'G7', fr: 'Sol7', intl: 'G7', fullFr: 'Sol septième', cats: ['septieme'], level: 'Facile',        baseFret: 1, frets: [3, 2, 0, 0, 0, 1], fingers: [3, 2, 0, 0, 0, 1] }
       ];
 
-      // 29 morceaux connus pour l'onglet Pratique
-      const SONGS = [
-        // FACILE
-        { id: 'aboutagirl', title: 'About a Girl', artist: 'Nirvana', diff: 'facile', bpm: 110, chords: ['Em', 'G'], tip: '2 seuls accords ouverts (Mim et Sol) : idéal pour se concentrer sur le rythme.' },
-        { id: 'knockin', title: "Knockin' on Heaven's Door", artist: 'Bob Dylan', diff: 'facile', bpm: 68, chords: ['G', 'D', 'Am', 'G', 'D', 'C'], tip: "L'enchaînement culte avec Sol, Ré, Lam et Do, parfait pour débuter." },
-        { id: 'zombie', title: 'Zombie', artist: 'The Cranberries', diff: 'facile', bpm: 84, chords: ['Em', 'C', 'G', 'D'], tip: '4 accords magiques très utilisés en rock et pop.' },
-        { id: 'standbyme', title: 'Stand By Me', artist: 'Ben E. King', diff: 'facile', bpm: 98, chords: ['G', 'Em', 'C', 'D'], tip: 'Garde le rythme régulier, la transition Sol → Mim est très fluide.' },
-        { id: 'countryroads', title: 'Take Me Home, Country Roads', artist: 'John Denver', diff: 'facile', bpm: 82, chords: ['G', 'Em', 'D', 'C'], tip: 'Classique folk fluide et chantant sur 4 accords de base.' },
-        { id: 'riptide', title: 'Riptide', artist: 'Vance Joy', diff: 'facile', bpm: 100, chords: ['Am', 'G', 'C'], tip: '3 accords très populaires ; laisse le rythme porter le morceau.' },
-        { id: 'sweethome', title: 'Sweet Home Alabama', artist: 'Lynyrd Skynyrd', diff: 'facile', bpm: 96, chords: ['D', 'C', 'G'], tip: "L'enchaînement culte Ré - Do - Sol du rock sudiste." },
-        { id: 'threelittle', title: 'Three Little Birds', artist: 'Bob Marley', diff: 'facile', bpm: 74, chords: ['A', 'D', 'A', 'E'], tip: '3 accords majeurs ouverts très joyeux pour travailler les changements.' },
-        { id: 'whatsup', title: "What's Up", artist: '4 Non Blondes', diff: 'facile', bpm: 82, chords: ['G', 'Am', 'C', 'G'], tip: 'Boucle simple et entraînante, idéale pour la fluidité main gauche.' },
-        { id: 'badmoon', title: 'Bad Moon Rising', artist: 'Creedence Clearwater Revival', diff: 'facile', bpm: 108, chords: ['D', 'A', 'G', 'D'], tip: 'Grand classique rock rythmé sur 3 accords de base.' },
-        { id: 'heyjoe', title: 'Hey Joe', artist: 'Jimi Hendrix', diff: 'facile', bpm: 82, chords: ['C', 'G', 'D', 'A', 'E'], tip: 'Le célèbre cycle de 5 accords majeurs ouverts (Do, Sol, Ré, La, Mi).' },
-        // INTERMÉDIAIRE
-        { id: 'stairway', title: 'Stairway to Heaven', artist: 'Led Zeppelin', diff: 'intermediaire', bpm: 82, chords: ['G', 'D', 'C'], tip: 'Enchaînement fluide Sol - Ré - Do pour travailler la précision.' },
-        { id: 'wonderwall', title: 'Wonderwall', artist: 'Oasis', diff: 'intermediaire', bpm: 86, chords: ['Em', 'G', 'D', 'A7'], tip: "L'accord de La7 ne demande que 2 doigts ; garde un tempo régulier." },
-        { id: 'boulevard', title: 'Boulevard of Broken Dreams', artist: 'Green Day', diff: 'intermediaire', bpm: 84, chords: ['Em', 'G', 'D', 'A'], tip: '4 accords rock simples et efficaces pour gagner en endurance.' },
-        { id: 'letitbe', title: 'Let It Be', artist: 'The Beatles', diff: 'intermediaire', bpm: 72, chords: ['C', 'G', 'Am', 'F'], tip: 'Enchaînement doux idéal pour apprivoiser le barré de Fa.' },
-        { id: 'savetonight', title: 'Save Tonight', artist: 'Eagle-Eye Cherry', diff: 'intermediaire', bpm: 114, chords: ['Am', 'F', 'C', 'G'], tip: 'Boucle dynamique de 4 accords incluant le Fa.' },
-        { id: 'rising', title: 'The House of the Rising Sun', artist: 'The Animals', diff: 'intermediaire', bpm: 78, chords: ['Am', 'C', 'D', 'F', 'Am', 'C', 'E'], tip: 'Superbe arpège classique qui fait travailler le passage vers le Fa barré.' },
-        { id: 'withorwithout', title: 'With or Without You', artist: 'U2', diff: 'intermediaire', bpm: 100, chords: ['D', 'A', 'Bm', 'G'], tip: 'Introduit doucement le barré de Sim (2e frette) dans une boucle régulière.' },
-        { id: 'losingreligion', title: 'Losing My Religion', artist: 'R.E.M.', diff: 'intermediaire', bpm: 112, chords: ['Am', 'Em', 'Dm', 'G'], tip: 'Ambiance folk-rock sur des accords mineurs ouverts très expressifs.' },
-        { id: 'nothingelse', title: 'Nothing Else Matters', artist: 'Metallica', diff: 'intermediaire', bpm: 70, chords: ['Em', 'D', 'C', 'G', 'B7'], tip: "Ballade idéale pour s'exercer sur l'accord de Si7." },
-        { id: 'californication', title: 'Californication', artist: 'Red Hot Chili Peppers', diff: 'intermediaire', bpm: 96, chords: ['Am', 'F', 'C', 'G', 'Dm'], tip: 'Enchaînement mélodique entre accords ouverts et le Fa barré.' },
-        { id: 'wishyou', title: 'Wish You Were Here', artist: 'Pink Floyd', diff: 'intermediaire', bpm: 64, chords: ['G', 'C', 'D', 'Am'], tip: 'Prends ton temps sur ce tempo lent pour bien faire sonner chaque corde.' },
-        { id: 'hallelujah', title: 'Hallelujah', artist: 'Leonard Cohen', diff: 'intermediaire', bpm: 68, chords: ['C', 'Am', 'C', 'Am', 'F', 'G'], tip: 'Essaie en 3 temps par accord pour te rapprocher du ressenti original.' },
-        // DIFFICILE
-        { id: 'pixies', title: 'Where Is My Mind?', artist: 'Pixies', diff: 'difficile', bpm: 78, chords: ['E', 'C#m', 'G#', 'A'], tip: 'Glisse ton index de la 4e frette (Do#m et Sol#) ; très bon exercice de barrés.' },
-        { id: 'nirvana', title: 'Smells Like Teen Spirit', artist: 'Nirvana', diff: 'difficile', bpm: 100, chords: ['F', 'Bb', 'G#', 'C#'], tip: '100 % barrés ! Garde la même forme de main entre la 1re et la 4e frette.' },
-        { id: 'creep', title: 'Creep', artist: 'Radiohead', diff: 'difficile', bpm: 90, chords: ['G', 'B', 'C', 'Cm'], tip: 'Travaille le Si majeur (2e frette) et le Dom (3e frette).' },
-        { id: 'hotelcal', title: 'Hotel California', artist: 'Eagles', diff: 'difficile', bpm: 74, chords: ['Bm', 'F#', 'A', 'E', 'G', 'D', 'Em', 'F#'], tip: 'Grand classique de 8 accords enchaînant Sim et Fa# barrés (2e frette).' },
-        { id: 'sultans', title: 'Sultans of Swing', artist: 'Dire Straits', diff: 'difficile', bpm: 118, chords: ['Dm', 'C', 'Bb', 'A7'], tip: "Rythme vif avec le barré de Sib (1re frette) et l'accord de La7." },
-        { id: 'backtoblack', title: 'Back to Black', artist: 'Amy Winehouse', diff: 'difficile', bpm: 108, chords: ['Dm', 'Gm', 'Bb', 'A'], tip: 'Travaille le Solm (3e frette) et le Sib (1re frette) sur un tempo soul.' }
-      ];
-
-      // Motifs de tablature réutilisables (B=basse, D=accord complet, d=aigus, L=graves, U=retour, X=étouffé, .=tenue, 0..5=corde)
-      const TAB_PATTERNS = {
-        folk:     ['D', '.', 'd', 'U', '.', 'U', 'd', 'U'],
-        grungeAc: ['B', '.', 'D', 'U', 'D', 'U', 'D', 'U'],
-        rock8:    ['L', 'L', 'D', 'L', 'L', 'L', 'D', 'U'],
-        perc:     ['D', '.', 'X', 'U', '.', 'U', 'X', '.'],
-        popUp:    ['D', '.', 'D', '.', 'U', 'd', 'U', '.'],
-        reggae:   ['X', 'U', 'X', 'U', 'X', 'U', 'X', 'U'],
-        popDyn:   ['B', 'd', 'D', 'U', 'd', 'U', 'D', 'U'],
-        rnr:      ['D', '.', 'D', 'U', 'D', 'U', 'D', 'U'],
-        blues:    ['B', '.', 'd', 'U', 'B', '.', 'd', 'U'],
-        brit:     ['D', 'D', 'd', 'U', '.', 'U', 'd', 'U'],
-        alt:      ['L', '.', 'D', 'U', 'X', 'U', 'D', 'U'],
-        ballad:   ['B', '.', 'd', '.', 'B', '.', 'd', 'U'],
-        fastAc:   ['D', '.', 'X', 'U', '.', 'U', 'd', 'U'],
-        u2:       ['B', 'L', 'L', 'd', 'B', 'L', 'd', 'U'],
-        folkVif:  ['D', '.', 'd', 'U', 'd', 'U', 'd', 'U'],
-        wish:     ['B', '.', 'd', 'U', '.', 'U', 'd', '.'],
-        indie:    ['D', '.', 'D', 'U', 'X', 'U', 'D', 'U'],
-        teen:     ['L', '.', 'L', 'U', 'X', 'X', 'L', 'U'],
-        groove:   ['B', 'd', 'X', 'd', '.', 'U', 'X', 'U'],
-        soul:     ['B', '.', 'd', '.', 'X', '.', 'd', 'U']
-      };
-
-      // Tablatures pédagogiques dédiées à la boucle d'entraînement de chacun des 29 morceaux
-      const SONG_TABS = {
-        aboutagirl:      { sig: '4/4', style: 'Rythmique acoustique (↓ - ↓ ↑ ↓ ↑ ↓ ↑)', note: 'En studio, la guitare est accordée 1/2 ton plus bas.', pattern: TAB_PATTERNS.grungeAc },
-        knockin:         { sig: '4/4', style: 'Basse + grattage folk', note: 'Laisse bien sonner la note grave avant d’ouvrir sur les aigus.', byChord: { Am: ['B', '.', '3', '4', 'd', 'U', 'd', 'U'], C: ['B', '.', '3', '4', 'd', 'U', 'd', 'U'], _: ['B', '.', 'd', '.', 'd', 'U', 'd', 'U'] } },
-        zombie:          { sig: '4/4', style: 'Rock appuyé (croches régulières)', note: 'Accentue les cordes graves sur les 1er et 3e temps.', pattern: TAB_PATTERNS.rock8 },
-        standbyme:       { sig: '4/4', style: 'Groove percussif (blocages ×)', note: 'Étouffe brièvement les cordes avec la paume sur chaque ×.', pattern: TAB_PATTERNS.perc },
-        countryroads:    { sig: '4/4', style: 'Folk classique (↓ - ↓ ↑ - ↑ ↓ ↑)', note: 'Version originale en La majeur (Capo 2 avec ces formes).', pattern: TAB_PATTERNS.folk },
-        riptide:         { sig: '4/4', style: 'Pop entraînante (↓ - ↓ - ↑ ↓ ↑ -)', note: 'Version originale : Capo 1.', pattern: TAB_PATTERNS.popUp },
-        sweethome:       { sig: '4/4', style: 'Basse doublée & arpège rock sudiste', note: 'Attaque deux fois la basse puis pique les cordes aiguës.', byChord: { D: ['2', '2', '4', '3', '2', '3', '4', '.'], C: ['1', '1', '4', '3', '1', '3', '4', '.'], G: ['0', '0', '3', '2', '0', '2', '3', 'd'] } },
-        threelittle:     { sig: '4/4', style: 'Contretemps reggae (× sur les temps)', note: 'Gratte sèchement les cordes aiguës sur les « et ».', pattern: TAB_PATTERNS.reggae },
-        whatsup:         { sig: '4/4', style: 'Pop-rock acoustique dynamique', note: 'Version originale : Capo 2 (en La majeur).', pattern: TAB_PATTERNS.popDyn },
-        badmoon:         { sig: '4/4', style: "Rock'n'roll vif (aller-retour)", note: 'Garde le poignet très souple pour la régularité.', pattern: TAB_PATTERNS.rnr },
-        heyjoe:          { sig: '4/4', style: 'Blues-rock (basse + accord)', note: 'Fais ressortir la basse de chaque accord du cycle.', byChord: { E: ['0', '.', '0', '2', 'L', '.', 'D', 'U'], _: TAB_PATTERNS.blues } },
-        stairway:        { sig: '4/4', style: 'Arpège aux doigts (P-i-m-a)', note: 'Pouce sur la basse, puis index, majeur et annulaire.', byChord: { G: ['0', '3', '4', '5', '4', '3', '4', '3'], D: ['2', '3', '4', '5', '4', '3', '4', '3'], C: ['1', '3', '4', '5', '4', '3', '4', '3'] } },
-        wonderwall:      { sig: '4/4', style: 'Britpop syncopée (↓ ↓ ↓ ↑ - ↑ ↓ ↑)', note: 'Version originale : Capo 2.', pattern: TAB_PATTERNS.brit },
-        boulevard:       { sig: '4/4', style: 'Rock alternatif (accent + ×)', note: 'Version originale : Capo 1.', pattern: TAB_PATTERNS.alt },
-        letitbe:         { sig: '4/4', style: 'Ballade (basse posée + accords)', note: 'Joue doucement pour évoquer l’accompagnement au piano.', pattern: TAB_PATTERNS.ballad },
-        savetonight:     { sig: '4/4', style: 'Acoustique rapide (↓ - × ↑ - ↑ ↓ ↑)', note: 'Ne stoppe pas le balancier de la main droite entre les accords.', pattern: TAB_PATTERNS.fastAc },
-        rising:          { sig: '6/8', style: 'Arpège 6/8 montant-descendant', note: 'Compte 1-2-3-4-5-6 par mesure ; idéal au médiator.', byChord: { Am: ['1', '2', '3', '5', '4', '3'], C: ['1', '2', '3', '5', '4', '3'], D: ['2', '3', '4', '5', '4', '3'], F: ['0', '2', '3', '5', '4', '3'], E: ['0', '2', '3', '5', '4', '3'] } },
-        withorwithout:   { sig: '4/4', style: 'Pop-rock continu (8 croches)', note: 'Maintiens une pulsation régulière, avec léger palm-mute.', pattern: TAB_PATTERNS.u2 },
-        losingreligion:  { sig: '4/4', style: 'Folk-rock vif (aller-retour)', note: 'Garde l’attaque légère sur les cordes aiguës.', pattern: TAB_PATTERNS.folkVif },
-        nothingelse:     { sig: '6/8', style: 'Arpège lent 6/8 aux doigts', note: 'Laisse résonner chaque corde (6 croches par mesure).', byChord: { Em: ['0', '3', '4', '5', '4', '3'], G: ['0', '3', '4', '5', '4', '3'], D: ['2', '3', '4', '5', '4', '3'], C: ['1', '3', '4', '5', '4', '3'], B7: ['1', '3', '4', '5', '4', '3'] } },
-        californication: { sig: '4/4', style: 'Arpège rock mélodique (son clair)', note: 'Articule nettement chaque note séparément.', byChord: { Am: ['1', '2', '3', '4', '3', '2', '4', '3'], F: ['0', '1', '2', '3', '4', '3', '2', '.'], C: ['1', '2', '3', '4', '3', '2', '3', '.'], G: ['0', '1', '2', '3', '4', '3', '2', '.'], Dm: ['2', '3', '4', '5', '4', '3', '4', '.'] } },
-        wishyou:         { sig: '4/4', style: 'Ballade acoustique (↓ - ↓ ↑ - ↑ ↓ -)', note: 'Gratte lentement pour laisser chaque corde vibrer.', pattern: TAB_PATTERNS.wish },
-        hallelujah:      { sig: '6/8', style: 'Arpège valse lente (6/8)', note: 'Version classique souvent jouée avec Capo 5 (formes en Do).', byChord: { C: ['1', '2', '3', '4', '3', '2'], Am: ['1', '2', '3', '4', '3', '2'], F: ['0', '2', '3', '4', '3', '2'], G: ['0', '2', '3', '4', '3', '2'] } },
-        pixies:          { sig: '4/4', style: 'Rock indie (barrés + ×)', note: 'Relâche légèrement la pression de la main gauche sur ×.', pattern: TAB_PATTERNS.indie },
-        nirvana:         { sig: '4/4', style: 'Grunge (graves + 2 coups étouffés ×)', note: 'Pose les doigts à plat sans appuyer pour les deux ×.', pattern: TAB_PATTERNS.teen },
-        creep:           { sig: '4/4', style: 'Arpège rock en barrés', note: 'Monte puis redescends les cordes régulièrement au médiator.', byChord: { G: ['0', '1', '2', '3', '4', '5', '4', '3'], B: ['1', '2', '3', '4', '5', '4', '3', '2'], C: ['1', '2', '3', '4', '5', '4', '3', '2'], Cm: ['1', '2', '3', '4', '5', '4', '3', '2'] } },
-        hotelcal:        { sig: '4/4', style: 'Arpège classique en barrés', note: 'Original joué avec Capo 7 (formes ouvertes) ; ici en barrés standard.', byChord: { Bm: ['1', '2', '3', '5', '4', '3', '4', '2'], A: ['1', '2', '3', '5', '4', '3', '4', '2'], D: ['2', '3', '4', '5', '4', '3', '4', '3'], _: ['0', '2', '3', '5', '4', '3', '4', '2'] } },
-        sultans:         { sig: '4/4', style: 'Groove aux doigts (sec & rythmé)', note: 'Accentue les aigus avec des attaques brèves et précises.', pattern: TAB_PATTERNS.groove },
-        backtoblack:     { sig: '4/4', style: 'Soul rétro (appuyé sur 1 et 3)', note: 'Garde un ressenti posé et des coups étouffés nets.', pattern: TAB_PATTERNS.soul }
-      };
-
+      // Styles visuels des badges de difficulté (onglet Pratique)
       const DIFF_META = {
-        facile: { label: 'Facile', cls: 'bg-emerald-100 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800' },
-        intermediaire: { label: 'Intermédiaire', cls: 'bg-amber-100 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800' },
-        difficile: { label: 'Difficile', cls: 'bg-rose-100 dark:bg-rose-950/70 text-rose-800 dark:text-rose-300 border border-rose-200 dark:border-rose-800' }
+        facile:        { label: 'Facile',        cls: 'bg-emerald-100 text-emerald-900 dark:bg-emerald-950/70 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800' },
+        intermediaire: { label: 'Intermédiaire', cls: 'bg-amber-100 text-amber-900 dark:bg-amber-950/70 dark:text-amber-300 border border-amber-200 dark:border-amber-800' },
+        difficile:     { label: 'Difficile',     cls: 'bg-rose-100 text-rose-900 dark:bg-rose-950/70 dark:text-rose-300 border border-rose-200 dark:border-rose-800' }
       };
 
-      const FINGER_NAMES = { 1: 'Index (1)', 2: 'Majeur (2)', 3: 'Annulaire (3)', 4: 'Auriculaire (4)' };
+      // Catalogue de 29 morceaux célèbres classés par niveau
+      const SONGS = [
+        // Facile (10)
+        { id: 'knockin',            title: "Knockin' on Heaven's Door",   artist: 'Bob Dylan',               diff: 'facile',        bpm: 68,  chords: ['G', 'D', 'Am', 'G', 'D', 'C'],                   tip: 'Idéal pour débuter : laisse bien sonner chaque accord pendant 4 temps avant de changer.' },
+        { id: 'zombie',             title: 'Zombie',                      artist: 'The Cranberries',         diff: 'facile',        bpm: 84,  chords: ['Em', 'C', 'G', 'D'],                             tip: 'Un classique en 4 accords ouverts : garde un poignet souple sur les coups vers le bas.' },
+        { id: 'about_a_girl',       title: 'About a Girl',                artist: 'Nirvana',                 diff: 'facile',        bpm: 120, chords: ['Em', 'G'],                                       tip: 'Seulement 2 accords en boucle : parfait pour travailler la vitesse de changement.' },
+        { id: 'country_roads',      title: 'Take Me Home, Country Roads', artist: 'John Denver',             diff: 'facile',        bpm: 82,  chords: ['G', 'Em', 'D', 'C'],                             tip: 'Alterne bien les basses graves au début de chaque mesure (capo 2 pour la tonalité originale).' },
+        { id: 'riptide',            title: 'Riptide',                     artist: 'Vance Joy',               diff: 'facile',        bpm: 100, chords: ['Am', 'G', 'C'],                                  tip: 'Enchaîne Am → G → C en douceur (capo 1 en version originale).' },
+        { id: 'sweet_home',         title: 'Sweet Home Alabama',          artist: 'Lynyrd Skynyrd',          diff: 'facile',        bpm: 98,  chords: ['D', 'C', 'G'],                                   tip: 'Trois accords majeurs emblématiques : garde ton annulaire près de la 3e case de Si.' },
+        { id: 'stand_by_me',        title: 'Stand by Me',                 artist: 'Ben E. King',             diff: 'facile',        bpm: 112, chords: ['G', 'Em', 'C', 'D'],                             tip: 'Travaille la régularité de la main droite avec les petits coups étouffés (capo 2 d’origine).' },
+        { id: 'three_little_birds', title: 'Three Little Birds',          artist: 'Bob Marley',              diff: 'facile',        bpm: 74,  chords: ['A', 'D', 'A', 'E'],                              tip: 'Mets l’accent sur les contretemps « et » pour retrouver le groove reggae.' },
+        { id: 'horse_no_name',      title: 'A Horse with No Name',        artist: 'America',                 diff: 'facile',        bpm: 118, chords: ['Em', 'D'],                                       tip: 'Très accessible : commence lentement à 80 BPM pour fluidifier l’aller-retour.' },
+        { id: 'wish_you_were_here', title: 'Wish You Were Here',          artist: 'Pink Floyd',              diff: 'facile',        bpm: 64,  chords: ['C', 'D', 'Am', 'G', 'D', 'C', 'Am', 'G'],        tip: 'Garde un geste ample et posé : chaque changement doit tomber pile sur le temps 1.' },
 
+        // Intermédiaire (14)
+        { id: 'stairway',           title: 'Stairway to Heaven',          artist: 'Led Zeppelin',            diff: 'intermediaire', bpm: 78,  chords: ['Am', 'G', 'F', 'G', 'C', 'D', 'F', 'Am'],        tip: 'Travail du final (Sol → Ré → Do) et du passage vers Fa : essaie d’anticiper le placement de l’index.' },
+        { id: 'hey_joe',            title: 'Hey Joe',                     artist: 'Jimi Hendrix',            diff: 'intermediaire', bpm: 82,  chords: ['C', 'G', 'D', 'A', 'E'],                         tip: 'Un excellent exercice sur les 5 accords majeurs ouverts (CAGED) dans l’ordre.' },
+        { id: 'boulevard',          title: 'Boulevard of Broken Dreams',  artist: 'Green Day',               diff: 'intermediaire', bpm: 84,  chords: ['Em', 'G', 'D', 'A'],                             tip: 'Enchaîne les 4 accords avec un rythme rock soutenu (capo 1 en version originale).' },
+        { id: 'save_tonight',       title: 'Save Tonight',                artist: 'Eagle-Eye Cherry',        diff: 'intermediaire', bpm: 120, chords: ['Am', 'F', 'C', 'G'],                             tip: 'Passe 2 temps par accord à 80 BPM d’abord : l’enchaînement Am → F devient vite naturel.' },
+        { id: 'house_rising',       title: 'The House of the Rising Sun', artist: 'The Animals',             diff: 'intermediaire', bpm: 78,  chords: ['Am', 'C', 'D', 'F', 'Am', 'E'],                  tip: 'Idéal pour apprendre les arpèges en mesure ternaire (6/8) note par note.' },
+        { id: 'with_or_without',    title: 'With or Without You',         artist: 'U2',                      diff: 'intermediaire', bpm: 110, chords: ['D', 'A', 'Bm', 'G'],                             tip: 'Introduit le premier petit barré (Bm) au milieu d’accords ouverts : prends ton temps !' },
+        { id: 'losing_religion',    title: 'Losing My Religion',          artist: 'R.E.M.',                  diff: 'intermediaire', bpm: 125, chords: ['Am', 'Em', 'Dm', 'G'],                           tip: 'Super entraînement pour les changements rapides entre mineurs ouverts et Sol majeur.' },
+        { id: 'nothing_else',       title: 'Nothing Else Matters',        artist: 'Metallica',               diff: 'intermediaire', bpm: 70,  chords: ['Em', 'D', 'C', 'G', 'B7'],                       tip: 'Découvre l’accord ouvert de B7 et soigne l’arpège lent et régulier en 6/8.' },
+        { id: 'californication',    title: 'Californication',             artist: 'Red Hot Chili Peppers',   diff: 'intermediaire', bpm: 96,  chords: ['Am', 'F', 'C', 'G', 'Dm'],                       tip: 'Détache bien chaque corde en arpège et prépare tôt le barré de Fa.' },
+        { id: 'let_it_be',          title: 'Let It Be',                   artist: 'The Beatles',             diff: 'intermediaire', bpm: 72,  chords: ['C', 'G', 'Am', 'F'],                             tip: 'La progression pop la plus utile au monde : garde un poignet très détendu.' },
+        { id: 'wonderwall',         title: 'Wonderwall',                  artist: 'Oasis',                   diff: 'intermediaire', bpm: 87,  chords: ['Em', 'G', 'D', 'A7'],                            tip: 'Entraîne la main droite régulière (capo 2 pour la tonalité originale).' },
+        { id: 'hallelujah',         title: 'Hallelujah',                  artist: 'Leonard Cohen',           diff: 'intermediaire', bpm: 62,  chords: ['C', 'Am', 'C', 'Am', 'F', 'G', 'C', 'G'],        tip: 'Bascule doucement entre C et Am avant d’aller chercher le barré de Fa (capo 5 d’origine).' },
+        { id: 'redemption_song',    title: 'Redemption Song',             artist: 'Bob Marley',              diff: 'intermediaire', bpm: 112, chords: ['G', 'Em', 'C', 'Am', 'D'],                       tip: 'Mélange simple de strumming folk et de notes basses bien marquées.' },
+        { id: 'creep',              title: 'Creep',                       artist: 'Radiohead',               diff: 'intermediaire', bpm: 92,  chords: ['G', 'B', 'C', 'Cm'],                             tip: 'Excellent pour passer d’un accord ouvert (G) aux barrés en case 2 et 3 (B et Cm).' },
+
+        // Difficile (5 — barrés intensifs)
+        { id: 'where_is_my_mind',   title: 'Where Is My Mind?',           artist: 'Pixies',                  diff: 'difficile',     bpm: 81,  chords: ['E', 'C#m', 'G#', 'A'],                           tip: 'Grands barrés case 4 (C#m et G#) : garde le pouce bien centré derrière le manche.' },
+        { id: 'smells_like',        title: 'Smells Like Teen Spirit',     artist: 'Nirvana',                 diff: 'difficile',     bpm: 116, chords: ['F', 'Bb', 'G#', 'C#'],                           tip: 'Glisse les formes de barrés entre les cases 1 et 4 en gardant l’énergie des coups étouffés.' },
+        { id: 'hotel_california',   title: 'Hotel California',            artist: 'Eagles',                  diff: 'difficile',     bpm: 74,  chords: ['Bm', 'F#', 'A', 'E', 'G', 'D', 'Em', 'F#'],      tip: 'Longue suite d’accords mélangeant ouverts et barrés (capo 7 en version originale).' },
+        { id: 'sultans',            title: 'Sultans of Swing',            artist: 'Dire Straits',            diff: 'difficile',     bpm: 138, chords: ['Dm', 'C', 'Bb', 'A', 'F'],                       tip: 'Règle d’abord le tempo à 90 BPM pour maîtriser l’enchaînement Dm → C → Bb → A.' },
+        { id: 'back_to_black',      title: 'Back to Black',               artist: 'Amy Winehouse',           diff: 'difficile',     bpm: 122, chords: ['Dm', 'Gm', 'Bb', 'A'],                           tip: 'Belle combinaison de barrés (Gm case 3 et Bb case 1) avec une attaque bien franche.' }
+      ];
+
+      // Motifs de tablature (tokens : B=basse, 0-5=corde, D=gratte bas, d=aigus bas, L=graves bas, U=aigus haut, X=étouffé, .=silence)
+      const TAB_PATTERNS = {
+        folk:        ['D', '.', 'D', 'U', '.', 'U', 'D', 'U'],
+        ballad:      ['B', '.', 'L', '.', 'D', '.', 'U', '.'],
+        rock:        ['D', 'D', 'D', 'D', 'D', 'D', 'D', 'D'],
+        rockMuted:   ['D', 'U', 'X', 'U', 'D', 'U', 'X', 'U'],
+        reggae:      ['.', 'X', 'U', '.', '.', 'X', 'U', '.'],
+        arp8:        ['B', '2', '3', '4', '5', '4', '3', '2'],
+        arp6:        ['B', '3', '4', '5', '4', '3'],
+        bassStrum:   ['B', '.', 'D', 'U', 'B', '.', 'D', 'U'],
+        powerGrunge: ['D', 'D', 'X', 'X', 'D', 'U', 'X', 'U'],
+        country:     ['B', '.', 'D', 'U', '2', '.', 'D', 'U'],
+        sweetHome:   ['B', 'B', '3', '4', 'B', '3', 'D', 'U'],
+        hotelArp:    ['B', '3', '4', '3', '5', '3', '4', '3'],
+        funky:       ['D', '.', 'X', 'U', 'D', 'X', 'd', 'U']
+      };
+
+      // Tablatures associées à chaque morceau
+      const SONG_TABS = {
+        knockin:            { sig: '4/4', style: 'Accompagnement ballade folk',        pattern: TAB_PATTERNS.ballad },
+        zombie:             { sig: '4/4', style: 'Grattage rock énergique',            pattern: TAB_PATTERNS.rock },
+        about_a_girl:       { sig: '4/4', style: 'Aller-retour grunge',                pattern: TAB_PATTERNS.folk },
+        country_roads:      { sig: '4/4', style: 'Basse alternée & strumming folk',    pattern: TAB_PATTERNS.country,     note: 'Tonalité originale : capo en 2e frette.' },
+        riptide:            { sig: '4/4', style: 'Pop rythmique enlevée',              pattern: TAB_PATTERNS.folk,        note: 'Tonalité originale : capo en 1re frette.' },
+        sweet_home:         { sig: '4/4', style: 'Basses doublées rock sudiste',       pattern: TAB_PATTERNS.sweetHome },
+        stand_by_me:        { sig: '4/4', style: 'Groove soul avec étouffés',          pattern: TAB_PATTERNS.rockMuted,   note: 'Tonalité originale : capo en 2e frette.' },
+        three_little_birds: { sig: '4/4', style: 'Contretemps reggae',                 pattern: TAB_PATTERNS.reggae },
+        horse_no_name:      { sig: '4/4', style: 'Rythme folk régulier',               pattern: TAB_PATTERNS.folk },
+        wish_you_were_here: { sig: '4/4', style: 'Ballade acoustique ample',           pattern: TAB_PATTERNS.bassStrum },
+        stairway:           { sig: '4/4', style: 'Arpège progressif (vers final)',     pattern: TAB_PATTERNS.arp8,        note: 'Pour le final en accords ouverts : alterne Sol, Ré et Do avec entrain.' },
+        hey_joe:            { sig: '4/4', style: 'Basse & accords blues-rock',         pattern: TAB_PATTERNS.bassStrum },
+        boulevard:          { sig: '4/4', style: 'Pop-rock syncopé',                   pattern: TAB_PATTERNS.rockMuted,   note: 'Tonalité originale : capo en 1re frette.' },
+        save_tonight:       { sig: '4/4', style: 'Aller-retour dynamique',             pattern: TAB_PATTERNS.rockMuted },
+        house_rising:       { sig: '6/8', style: 'Arpège ternaire classique',          pattern: TAB_PATTERNS.arp6 },
+        with_or_without:    { sig: '4/4', style: 'Croches rock régulières',            pattern: TAB_PATTERNS.rock },
+        losing_religion:    { sig: '4/4', style: 'Pop-folk soutenue',                  pattern: TAB_PATTERNS.folk },
+        nothing_else:       { sig: '6/8', style: 'Arpège lent en 6/8',                 pattern: TAB_PATTERNS.arp6 },
+        californication:    { sig: '4/4', style: 'Arpège mélodique',                   pattern: TAB_PATTERNS.arp8 },
+        let_it_be:          { sig: '4/4', style: 'Ballade piano-guitare',              pattern: TAB_PATTERNS.ballad },
+        wonderwall:         { sig: '4/4', style: 'Strumming britpop',                  pattern: TAB_PATTERNS.folk,        note: 'Tonalité originale : capo en 2e frette.' },
+        hallelujah:         { sig: '6/8', style: 'Arpège ternaire doux',               pattern: TAB_PATTERNS.arp6,        note: 'Tonalité originale : capo en 5e frette.' },
+        redemption_song:    { sig: '4/4', style: 'Basse & accords acoustiques',        pattern: TAB_PATTERNS.country },
+        creep:              { sig: '4/4', style: 'Arpège vers montée rock',            pattern: TAB_PATTERNS.arp8 },
+        where_is_my_mind:   { sig: '4/4', style: 'Rythmique alt-rock en barrés',       pattern: TAB_PATTERNS.funky },
+        smells_like:        { sig: '4/4', style: 'Power chords & coups étouffés',      pattern: TAB_PATTERNS.powerGrunge },
+        hotel_california:   { sig: '4/4', style: 'Arpège rock culte',                  pattern: TAB_PATTERNS.hotelArp,    note: 'Tonalité originale : capo en 7e frette.' },
+        sultans:            { sig: '4/4', style: 'Rythmique rapide à contretemps',     pattern: TAB_PATTERNS.funky },
+        back_to_black:      { sig: '4/4', style: 'Soul marqué en accords barrés',      pattern: TAB_PATTERNS.bassStrum }
+      };
+
+      // Motifs visuels de l'assistant rythmique du métronome (mesure 4/4)
       const STRUM_PATTERNS = {
-        none: [],
+        none:  [],
         basic: ['↓', '', '↓', '', '↓', '', '↓', ''],
         folk:  ['↓', '', '↓', '↑', '', '↑', '↓', '↑']
       };
-
-      const NOTE_NAMES_FR = ['Do', 'Do♯', 'Ré', 'Ré♯', 'Mi', 'Fa', 'Fa♯', 'Sol', 'Sol♯', 'La', 'La♯', 'Si'];
-      const NOTE_NAMES_INTL = ['C', 'C♯', 'D', 'D♯', 'E', 'F', 'F♯', 'G', 'G♯', 'A', 'A♯', 'B'];
 
       /* ---------------------------------------------------------
          3. ÉTAT GLOBAL
@@ -1003,6 +1241,8 @@
         notation: localStorage.getItem('gc_notation') || 'fr',
         lefty: localStorage.getItem('gc_lefty') === '1',
         dark: false,
+        accentId: initialAccent.id,
+        accentCustomHex: initialAccent.customHex,
         category: 'tous',
         selectedChordId: 'C',
         wakeLock: null,
@@ -1053,13 +1293,8 @@
         tapTimes: []
       };
 
-      /* ---------------------------------------------------------
-         4. UTILITAIRES UI & ACCESSIBILITÉ
-         --------------------------------------------------------- */
-      const announcer = document.getElementById('sr-announcer');
-      function announce(text) {
-        announcer.textContent = '';
-        requestAnimationFrame(() => { announcer.textContent = text; });
+      function getActiveAccentPalette() {
+        return resolveAccentPalette(state.accentId, state.accentCustomHex);
       }
 
       let toastTimer = null;
@@ -1100,6 +1335,24 @@
 
       function fretFreq(stringIdx, fret) {
         return midiToFreq(OPEN_STRINGS[stringIdx].midi + fret);
+      }
+
+      /* ---------------------------------------------------------
+         4. UTILITAIRES
+         --------------------------------------------------------- */
+      // Conversion d'une note MIDI en fréquence exacte (La 440 Hz = MIDI 69)
+      function midiToFreq(midi) {
+        return 440 * Math.pow(2, (midi - 69) / 12);
+      }
+
+      // Annonce accessible pour lecteurs d'écran (TalkBack / VoiceOver)
+      const srAnnouncer = document.getElementById('sr-announcer');
+      function announce(msg) {
+        if (!srAnnouncer) return;
+        srAnnouncer.textContent = '';
+        requestAnimationFrame(() => {
+          srAnnouncer.textContent = msg;
+        });
       }
 
       /* ---------------------------------------------------------
@@ -1341,17 +1594,89 @@
         });
       });
 
-      // Modale Installation PWA
-      const installModal = document.getElementById('install-modal');
-      document.getElementById('btn-install').addEventListener('click', () => {
-        installModal.classList.remove('hidden');
-        document.getElementById('btn-ok-install').focus();
-      });
-      ['btn-close-install', 'btn-ok-install'].forEach(id => {
-        document.getElementById(id).addEventListener('click', () => {
-          installModal.classList.add('hidden');
-          document.getElementById('btn-install').focus();
+      // Modale Personnalisation visuelle (couleur principale)
+      const appearanceModal = document.getElementById('appearance-modal');
+
+      function updateAppearancePreviewUI() {
+        const pal = getActiveAccentPalette();
+        const nameEl = document.getElementById('appearance-current-name');
+        const hexEl = document.getElementById('accent-custom-hex');
+        const pickerEl = document.getElementById('accent-custom-input');
+        const displayHex = (pal.sourceHex || pal.hex600).toUpperCase();
+        if (nameEl) {
+          nameEl.textContent = pal.default ? `${pal.label} (par défaut)` : (pal.id === 'custom' ? `Personnalisée (${displayHex})` : pal.label);
+        }
+        if (hexEl) hexEl.textContent = displayHex;
+        if (pickerEl) pickerEl.value = displayHex.toLowerCase();
+      }
+
+      function renderAccentSwatches() {
+        const grid = document.getElementById('accent-swatches');
+        if (!grid) return;
+        grid.innerHTML = ACCENT_PRESETS.map(p => {
+          const active = state.accentId === p.id;
+          return `<button type="button" data-accent-id="${p.id}" aria-pressed="${active}" aria-label="Couleur ${p.label}" class="min-h-[68px] p-1.5 rounded-2xl border-2 flex flex-col items-center justify-center gap-1.5 transition ${active ? 'border-slate-900 dark:border-white bg-slate-100 dark:bg-slate-800 scale-[1.03] shadow-sm' : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800/70'}">
+            <span class="w-8 h-8 rounded-full flex items-center justify-center shadow-inner" style="background:${p.hex600};">
+              ${active ? '<svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>' : ''}
+            </span>
+            <span class="text-[11px] font-bold text-slate-800 dark:text-slate-100 leading-none">${p.label}</span>
+          </button>`;
+        }).join('');
+
+        grid.querySelectorAll('button').forEach(btn => {
+          btn.addEventListener('click', () => {
+            applyAccent(btn.dataset.accentId, state.accentCustomHex, true);
+          });
         });
+      }
+
+      function applyAccent(accentId, customHex = state.accentCustomHex, updateManifest = true) {
+        state.accentId = accentId;
+        if (customHex) state.accentCustomHex = customHex;
+        const palette = getActiveAccentPalette();
+        applyAccentCssVars(palette);
+        try {
+          localStorage.setItem('gc_accent', state.accentId);
+          localStorage.setItem('gc_accent_custom', state.accentCustomHex);
+        } catch (err) {
+          console.warn('Sauvegarde de la couleur impossible:', err);
+        }
+        if (updateManifest) setupDynamicManifest(palette.hex600);
+        renderAccentSwatches();
+        updateAppearancePreviewUI();
+        renderChordDiagram();
+        if (state.activeSong) renderPlayerDiagrams();
+        if (state.neckOpen) renderNeck();
+        announce(`Couleur principale : ${palette.label}`);
+      }
+
+      function openAppearanceModal() {
+        renderAccentSwatches();
+        updateAppearancePreviewUI();
+        appearanceModal.classList.remove('hidden');
+        document.getElementById('btn-ok-appearance').focus();
+      }
+
+      function closeAppearanceModal() {
+        appearanceModal.classList.add('hidden');
+        document.getElementById('btn-appearance').focus();
+      }
+
+      document.getElementById('btn-appearance').addEventListener('click', openAppearanceModal);
+      ['btn-close-appearance', 'btn-ok-appearance'].forEach(id => {
+        document.getElementById(id).addEventListener('click', closeAppearanceModal);
+      });
+      appearanceModal.addEventListener('click', e => {
+        if (e.target === appearanceModal) closeAppearanceModal();
+      });
+      document.getElementById('accent-custom-input').addEventListener('input', e => {
+        applyAccent('custom', e.target.value, false);
+      });
+      document.getElementById('accent-custom-input').addEventListener('change', e => {
+        applyAccent('custom', e.target.value, true);
+      });
+      document.getElementById('btn-reset-accent').addEventListener('click', () => {
+        applyAccent('amber', '#D97706', true);
       });
 
       /* ---------------------------------------------------------
@@ -1422,7 +1747,8 @@
         const lineCol = isDark ? '#CBD5E1' : '#334155';
         const fretCol = isDark ? '#64748B' : '#94A3B8';
         const nutCol = isDark ? '#F8FAFC' : '#0F172A';
-        const dotCol = isDark ? '#F59E0B' : '#D97706';
+        const accent = getActiveAccentPalette();
+        const dotCol = isDark ? accent.hex500 : accent.hex600;
         const dotTextCol = isDark ? '#0B1120' : '#FFFFFF';
         const labelCol = isDark ? '#CBD5E1' : '#475569';
         const muteCol = isDark ? '#FB7185' : '#E11D48';
@@ -1778,7 +2104,7 @@
               const bg = nat ? '#f9a8d4' : (isDark ? '#334155' : '#e2e8f0');
               const txtCol = nat ? nat.color : (isDark ? '#f8fafc' : '#1e293b');
               const strokeAttr = nat && nat.stroke ? `stroke="#0f172a" stroke-width="1.2" paint-order="stroke"` : '';
-              const border = isHl ? `stroke="${isDark ? '#fbbf24' : '#0f172a'}" stroke-width="2.5"` : (f === 0 ? `stroke="${isDark ? '#64748b' : '#94a3b8'}" stroke-width="1"` : '');
+              const border = isHl ? `stroke="${isDark ? getActiveAccentPalette().hex400 : '#0f172a'}" stroke-width="2.5"` : (f === 0 ? `stroke="${isDark ? '#64748b' : '#94a3b8'}" stroke-width="1"` : '');
               svg += `<g class="cursor-pointer" data-neck-midi="${midi}" opacity="${isDimmed ? 0.16 : 1}" style="transform-box: fill-box; transform-origin: center;" role="button" aria-label="${lbl}, corde ${OPEN_STRINGS[s].fr}, ${f === 0 ? 'à vide' : fretOrdinal(f) + ' frette'}">
                 <rect x="${cx - pillW / 2}" y="${y - pillH / 2}" width="${pillW}" height="${pillH}" rx="${f === 0 ? 11 : 4}" fill="${bg}" ${border}/>
                 <text x="${cx}" y="${y + 4.2}" text-anchor="middle" font-size="${lbl.length >= 3 ? 10 : 11.5}" font-weight="900" fill="${txtCol}" ${strokeAttr}>${lbl}</text>
@@ -1893,7 +2219,7 @@
         if (e.key !== 'Escape') return;
         if (state.neckOpen) closeNeckModal();
         else if (!settingsModal.classList.contains('hidden')) settingsModal.classList.add('hidden');
-        else if (!installModal.classList.contains('hidden')) installModal.classList.add('hidden');
+        else if (!appearanceModal.classList.contains('hidden')) closeAppearanceModal();
       });
 
       /* ---------------------------------------------------------
@@ -3667,6 +3993,8 @@
          13. INITIALISATION
          --------------------------------------------------------- */
       syncPreferenceButtons();
+      renderAccentSwatches();
+      updateAppearancePreviewUI();
       renderChordGrid();
       renderChordDiagram();
       renderSongList();
